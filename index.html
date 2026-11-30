@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090b">
+  <title>ADM AI</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <div class="brand-logo">✦</div>
+      <span>ADM AI</span>
+      <button class="close-sidebar" onclick="toggleSidebar()">×</button>
+    </div>
+
+    <button class="new-chat" onclick="newChat()">
+      <i data-lucide="plus"></i>
+      New Chat
+    </button>
+
+    <nav class="navigation">
+      <button class="nav-item active" data-page="chat" onclick="showPage('chat')">
+        <i data-lucide="message-square"></i>
+        Chat
+      </button>
+
+      <button class="nav-item" data-page="plugins" onclick="showPage('plugins')">
+        <i data-lucide="blocks"></i>
+        Plugins
+      </button>
+
+      <button class="nav-item" data-page="editor" onclick="showPage('editor')">
+        <i data-lucide="wand-sparkles"></i>
+        AI Editor
+      </button>
+
+      <button class="nav-item" data-page="history" onclick="showPage('history')">
+        <i data-lucide="history"></i>
+        History
+      </button>
+
+      <button class="nav-item" data-page="settings" onclick="showPage('settings')">
+        <i data-lucide="settings"></i>
+        Settings
+      </button>
+    </nav>
+
+    <div class="history-area">
+      <div class="history-title">Recent chats</div>
+      <div id="chatHistory"></div>
+    </div>
+
+    <div class="profile">
+      <div class="avatar">A</div>
+      <div class="profile-info">
+        <strong id="profileName">Admin</strong>
+        <small>ADM AI Account</small>
+      </div>
+      <button onclick="showPage('settings')" class="profile-menu">
+        <i data-lucide="more-horizontal"></i>
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <header class="topbar">
+      <button class="menu-button" onclick="toggleSidebar()">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <div class="model-selector">
+        <span id="modelName">ADM AI</span>
+        <i data-lucide="chevron-down"></i>
+      </div>
+
+      <div class="top-actions">
+        <button onclick="showPage('settings')">
+          <i data-lucide="settings"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- CHAT PAGE -->
+    <section class="page active" id="page-chat">
+
+      <div class="chat-content" id="chatContent">
+
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">✦</div>
+          <h1>What can I help with?</h1>
+          <p>Your AI assistant, powered by ADM AI.</p>
+
+          <div class="suggestions">
+            <button onclick="useSuggestion('Explain artificial intelligence')">
+              <i data-lucide="brain"></i>
+              Explain AI
+            </button>
+
+            <button onclick="useSuggestion('Help me write a website')">
+              <i data-lucide="code"></i>
+              Write code
+            </button>
+
+            <button onclick="useSuggestion('Give me creative ideas')">
+              <i data-lucide="lightbulb"></i>
+              Creative ideas
+            </button>
+          </div>
+        </div>
+
+        <div id="messages"></div>
+
+      </div>
+
+      <div class="chat-input-area">
+        <div class="chat-input-box">
+
+          <textarea
+            id="messageInput"
+            placeholder="Message ADM AI..."
+            rows="1"
+            onkeydown="handleEnter(event)"
+          ></textarea>
+
+          <div class="input-bottom">
+            <button onclick="showPage('plugins')" title="Plugins">
+              <i data-lucide="plus"></i>
+            </button>
+
+            <span class="input-hint">ADM AI can make mistakes.</span>
+
+            <button class="send-button" onclick="sendMessage()">
+              <i data-lucide="arrow-up"></i>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- PLUGINS PAGE -->
+    <section class="page" id="page-plugins">
+
+      <div class="page-container">
+
+        <div class="page-heading">
+          <h1>Explore Plugins</h1>
+          <p>Extend your ADM AI experience.</p>
+        </div>
+
+        <input class="search-box" id="pluginSearch"
+          placeholder="Search plugins..." oninput="searchPlugins()">
+
+        <div class="plugin-categories">
+          <button class="category active" onclick="filterPlugins('all',this)">All</button>
+          <button class="category" onclick="filterPlugins('AI Tools',this)">AI Tools</button>
+          <button class="category" onclick="filterPlugins('Productivity',this)">Productivity</button>
+          <button class="category" onclick="filterPlugins('Utility',this)">Utility</button>
+        </div>
+
+        <div class="plugin-grid" id="pluginGrid">
+
+          <div class="plugin-card" data-category="AI Tools">
+            <div class="plugin-icon purple">✦</div>
+            <h3>AI Editor</h3>
+            <p>Edit photos and videos with AI tools.</p>
+            <div class="plugin-footer">
+              <span>Photo & Video</span>
+              <button onclick="openEditor()">Open</button>
+            </div>
+          </div>
+
+          <div class="plugin-card" data-category="AI Tools">
+            <div class="plugin-icon blue">◎</div>
+            <h3>Web Search</h3>
+            <p>Search information across the web.</p>
+            <div class="plugin-footer">
+              <span>Search</span>
+              <button onclick="installPlugin('Web Search')">Install</button>
+            </div>
+          </div>
+
+          <div class="plugin-card" data-category="Productivity">
+            <div class="plugin-icon green">文</div>
+            <h3>Translator</h3>
+            <p>Translate text into different languages.</p>
+            <div class="plugin-footer">
+              <span>Language</span>
+              <button onclick="installPlugin('Translator')">Install</button>
+            </div>
+          </div>
+
+          <div class="plugin-card" data-category="Utility">
+            <div class="plugin-icon orange">⌗</div>
+            <h3>Calculator</h3>
+            <p>Calculate numbers and equations.</p>
+            <div class="plugin-footer">
+              <span>Utility</span>
+              <button onclick="installPlugin('Calculator')">Install</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- AI EDITOR PAGE -->
+    <section class="page" id="page-editor">
+
+      <div class="editor-access" id="editorAccess">
+        <div class="editor-logo">✦</div>
+        <h1>AI Editor</h1>
+        <p>AI Photo & Video Editing</p>
+
+        <div class="credit-display">
+          <strong>999999</strong>
+          <span>CREDITS</span>
+        </div>
+
+        <div class="access-box">
+          <h3>Enter Access Code</h3>
+          <p>Enter your access code to unlock AI Editor.</p>
+
+          <input type="password" id="accessCode"
+            placeholder="Enter access code">
+
+          <button onclick="activateEditor()">Activate</button>
+          <p class="access-error" id="accessError"></p>
+        </div>
+      </div>
+
+      <div class="editor-workspace" id="editorWorkspace" hidden>
+
+        <div class="editor-header">
+          <h2>AI Editor</h2>
+          <div class="editor-credits">✦ 999999 Credits</div>
+        </div>
+
+        <div class="editor-tabs">
+          <button class="active" onclick="switchEditorTab('photo',this)">Photo</button>
+          <button onclick="switchEditorTab('video',this)">Video</button>
+        </div>
+
+        <div class="editor-body">
+
+          <aside class="editor-tools">
+            <button onclick="selectTool('enhance')">✦ AI Enhance</button>
+            <button onclick="selectTool('retouch')">◈ Retouch</button>
+            <button onclick="selectTool('background')">▧ Background</button>
+            <button onclick="selectTool('effects')">✧ Effects</button>
+            <button onclick="selectTool('filters')">◉ Filters</button>
+            <button onclick="selectTool('text')">T Text</button>
+          </aside>
+
+          <div class="editor-canvas">
+
+            <label class="upload-area" for="mediaUpload" id="uploadArea">
+              <i data-lucide="upload-cloud"></i>
+              <strong>Upload your photo or video</strong>
+              <span>Select a file to start editing</span>
+            </label>
+
+            <input type="file" id="mediaUpload"
+              accept="image/*,video/*" hidden
+              onchange="previewMedia(event)">
+
+            <div id="mediaPreview" class="media-preview"></div>
+
+            <div class="editor-prompt">
+              <textarea id="editPrompt"
+                placeholder="Describe how you want to edit..."></textarea>
+
+              <button onclick="generateEdit()">
+                ✦ Generate
+              </button>
+            </div>
+
+            <div id="editStatus"></div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- HISTORY PAGE -->
+    <section class="page" id="page-history">
+      <div class="page-container">
+        <h1>History</h1>
+        <p>Your recent conversations.</p>
+        <div id="fullHistory"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS PAGE -->
+    <section class="page" id="page-settings">
+      <div class="page-container">
+        <h1>Settings</h1>
+        <p>Customize your ADM AI experience.</p>
+
+        <div class="settings-card">
+          <h3>Appearance</h3>
+          <button onclick="toggleTheme()">Toggle Dark / Light Mode</button>
+        </div>
+
+        <div class="settings-card">
+          <h3>Profile</h3>
+          <input id="nameInput" placeholder="Your name">
+          <button onclick="saveProfile()">Save Profile</button>
+        </div>
+
+        <div class="settings-card">
+          <h3>AI Model</h3>
+          <select id="modelSelect" onchange="changeModel()">
+            <option value="ADM AI">ADM AI</option>
+            <option value="ADM AI Pro">ADM AI Pro</option>
+          </select>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+<script>
+  lucide.createIcons();
+</script>
+
+</body>
+</html>
